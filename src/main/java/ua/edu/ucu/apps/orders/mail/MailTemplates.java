@@ -1,20 +1,25 @@
 package ua.edu.ucu.apps.orders.mail;
 
-/**
- * Picks the strategy by mail code. BIRTHDAY and GIFT are registered in the constructor;
- * a code without a template is an IllegalArgumentException. TODO: implement (no switch on the code).
- */
+import java.util.EnumMap;
+import java.util.Map;
+
 public class MailTemplates {
+    private final Map<MailCode, MailTemplate> templates = new EnumMap<>(MailCode.class);
 
     public MailTemplates() {
-        // TODO
+        register(MailCode.BIRTHDAY, new BirthdayMail());
+        register(MailCode.GIFT, new GiftMail());
     }
 
     public final void register(MailCode code, MailTemplate template) {
-        throw new UnsupportedOperationException("TODO");
+        templates.put(code, template);
     }
 
     public Mail create(MailInfo info) {
-        throw new UnsupportedOperationException("TODO");
+        MailTemplate template = templates.get(info.mailCode());
+        if (template == null) {
+            throw new IllegalArgumentException("No template registered for " + info.mailCode());
+        }
+        return template.create(info.client());
     }
 }

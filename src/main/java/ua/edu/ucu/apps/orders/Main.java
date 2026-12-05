@@ -29,6 +29,8 @@ public final class Main {
         order.addItem(new Item("Ribbon", 40));
         order.setPaymentStrategy(new CreditCardPaymentStrategy("4111 1111 1111 1111"));
         order.setDeliveryStrategy(new DhlDeliveryStrategy());
+        order.subscribe((updated, status) ->
+                System.out.println("Order #" + updated.getId() + " changed to " + status));
         order.subscribe(new EmailOrderNotifier(olena, sender));
         System.out.println("Order processed: " + order.processOrder() + ", " + order.getTrackingNote());
 
